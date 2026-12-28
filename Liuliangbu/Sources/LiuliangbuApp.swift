@@ -49,7 +49,7 @@ struct LiuliangbuApp: App {
 
         // ── Main window ───────────────────────────────────────────────────
         Window(L.t("window.title"), id: "main") {
-            OverviewView(monitor: monitor)
+            MainContentView(monitor: monitor)
         }
         .modelContainer(store.container)
         .defaultSize(width: 760, height: 720)
