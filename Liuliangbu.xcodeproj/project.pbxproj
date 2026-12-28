@@ -55,6 +55,16 @@
 			isa = PBXBuildFile;
 			fileRef = "E352C396A7337AE55EB5640B /* AppTrafficSampler.swift */";
 		};
+		391A0F4830EDA81E4456AC53 /* DomainHistoryModels.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Store/DomainHistoryModels.swift;
+			sourceTree = "<group>";
+		};
+		C49F34FB1ABC582579FBFFA9 /* DomainHistoryModels.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "391A0F4830EDA81E4456AC53 /* DomainHistoryModels.swift */";
+		};
 		269FE85A8BD2268F4A15D8E7 /* DomainTrafficReader.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -216,6 +226,7 @@
 			isa = PBXGroup;
 			children = (
 				"E352C396A7337AE55EB5640B /* AppTrafficSampler.swift */",
+				"391A0F4830EDA81E4456AC53 /* DomainHistoryModels.swift */",
 				"269FE85A8BD2268F4A15D8E7 /* DomainTrafficReader.swift */",
 				"7C023395FAC7E28C452D1FC4 /* DomainTrafficSampler.swift */",
 				"D2D9D25F674E272E3D88874E /* HistoryModels.swift */",
@@ -277,6 +288,7 @@
 				"698B8FBA905EBE39E44F48FC /* RateSampler.swift */",
 				"08815EAAC43924AA79FB362D /* LanguageManager.swift */",
 				"E352C396A7337AE55EB5640B /* AppTrafficSampler.swift */",
+				"391A0F4830EDA81E4456AC53 /* DomainHistoryModels.swift */",
 				"269FE85A8BD2268F4A15D8E7 /* DomainTrafficReader.swift */",
 				"7C023395FAC7E28C452D1FC4 /* DomainTrafficSampler.swift */",
 				"D2D9D25F674E272E3D88874E /* HistoryModels.swift */",
@@ -389,6 +401,7 @@
 				"6E530CB9BBFD06321038A5FA /* RateSampler.swift in Sources */",
 				"FBEADD83E156276C6B2FE8FB /* LanguageManager.swift in Sources */",
 				"190A8279B6467FB2B68F0D8B /* AppTrafficSampler.swift in Sources */",
+				"C49F34FB1ABC582579FBFFA9 /* DomainHistoryModels.swift in Sources */",
 				"5CCAF8F73B22D91A21568374 /* DomainTrafficReader.swift in Sources */",
 				"BD2DA21F4C11CF2DC5CB1EFC /* DomainTrafficSampler.swift in Sources */",
 				"57ECABD85D791434D457B313 /* HistoryModels.swift in Sources */",

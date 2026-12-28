@@ -55,6 +55,38 @@ final class HistoryRecorder {
         saveQuietly()
     }
 
+    /// Records the per-domain rows produced by one domain sampler pass.
+    func recordDomainSample(_ items: [DomainTrafficItem], at date: Date = Date()) {
+        guard !items.isEmpty else { return }
+        let hour = Self.hourStart(for: date)
+        for item in items where item.uploadBytesPerSecond + item.downloadBytesPerSecond > 0 {
+            let bucket = domainRow(for: hour, domain: item.domain, address: item.address)
+            bucket.uploadBytes += item.uploadBytesPerSecond
+            bucket.downloadBytes += item.downloadBytesPerSecond
+        }
+        saveQuietly()
+    }
+
+    /// Records one proxy/VPN attribution reading.
+    func recordAttribution(_ attribution: ProxyAttribution, at date: Date = Date()) {
+        let hour = Self.hourStart(for: date)
+        let (kind, detail) = Self.describe(attribution)
+        let bucket = attributionRow(for: hour, kind: kind, detail: detail)
+        bucket.observationCount += 1
+        saveQuietly()
+    }
+
+    /// Maps an attribution to its stored kind and detail strings.
+    static func describe(_ attribution: ProxyAttribution) -> (kind: String, detail: String) {
+        switch attribution {
+        case .tunnel(let name): return ("tunnel", name)
+        case .proxy(let description): return ("proxy", description)
+        case .tunnelAndProxy(let name, let proxy): return ("tunnelAndProxy", "\(name) · \(proxy)")
+        case .direct: return ("direct", "")
+        case .unavailable(let reason): return ("unavailable", reason)
+        }
+    }
+
     // MARK: - Bucket lookup
 
     private func machineRow(for hour: Date) -> HourlyUsage {
@@ -96,6 +128,51 @@ final class HistoryRecorder {
     private func fetchAppRow(_ hour: Date, appId: String) -> AppHourlyUsage? {
         var descriptor = FetchDescriptor<AppHourlyUsage>(
             predicate: #Predicate { $0.hourStart == hour && $0.appKey == appId }
+        )
+        descriptor.fetchLimit = 1
+        return (try? context.fetch(descriptor))?.first
+    }
+
+    // MARK: - Domain / attribution buckets
+
+    private func domainRow(for hour: Date, domain: String, address: String) -> DomainHourlyUsage {
+        if let cached = currentDomainRows[domain] {
+            return cached
+        }
+        let existing = fetchDomainRow(hour, domain: domain) ?? {
+            let created = DomainHourlyUsage(hourStart: hour, domain: domain, address: address)
+            context.insert(created)
+            return created
+        }()
+        currentDomainRows[domain] = existing
+        return existing
+    }
+
+    private func fetchDomainRow(_ hour: Date, domain: String) -> DomainHourlyUsage? {
+        var descriptor = FetchDescriptor<DomainHourlyUsage>(
+            predicate: #Predicate { $0.hourStart == hour && $0.domain == domain }
+        )
+        descriptor.fetchLimit = 1
+        return (try? context.fetch(descriptor))?.first
+    }
+
+    private func attributionRow(for hour: Date, kind: String, detail: String) -> AttributionHourlyUsage {
+        let key = "\(kind)|\(detail)"
+        if let cached = currentAttributionRows[key] {
+            return cached
+        }
+        let existing = fetchAttributionRow(hour, kind: kind, detail: detail) ?? {
+            let created = AttributionHourlyUsage(hourStart: hour, kind: kind, detail: detail)
+            context.insert(created)
+            return created
+        }()
+        currentAttributionRows[key] = existing
+        return existing
+    }
+
+    private func fetchAttributionRow(_ hour: Date, kind: String, detail: String) -> AttributionHourlyUsage? {
+        var descriptor = FetchDescriptor<AttributionHourlyUsage>(
+            predicate: #Predicate { $0.hourStart == hour && $0.kind == kind && $0.detail == detail }
         )
         descriptor.fetchLimit = 1
         return (try? context.fetch(descriptor))?.first
