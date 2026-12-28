@@ -69,3 +69,13 @@
 "domain.attribution.unavailable.detail" = "在這台 Mac 上讀不到系統路由與代理設定，因此歸因如實標示為無法取得，而不是猜測。";
 "domain.appWebsite.title" = "應用程式與網站對應";
 "domain.appWebsite.unavailable" = "依連線的計數器並不會說明哪個應用程式開啟了哪條連線，所以這裡無法給出應用程式與網站的對應關係。不會做任何猜測。";
+
+/* Milestone 3 — 視窗分頁與選單列歸因一行。 */
+"screen.overview" = "概覽";
+"screen.domains" = "網域";
+"menubar.openDomains" = "開啟網域檢視…";
+"menubar.attribution.tunnel" = "VPN：預設路由經 %@";
+"menubar.attribution.proxy" = "代理：%@";
+"menubar.attribution.both" = "VPN 經 %@，代理 %@";
+"menubar.attribution.direct" = "未偵測到 VPN 或代理";
+"menubar.attribution.unavailable" = "VPN / 代理歸因無法取得";

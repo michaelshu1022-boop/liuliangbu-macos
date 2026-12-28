@@ -69,3 +69,13 @@
 "domain.attribution.unavailable.detail" = "在这台 Mac 上读不到系统路由与代理设置，因此归因如实标注为不可用，而不是猜测。";
 "domain.appWebsite.title" = "应用与网站对应";
 "domain.appWebsite.unavailable" = "按连接的计数器并不会说明哪个应用打开了哪条连接，所以这里无法给出应用与网站的对应关系。不会做任何猜测。";
+
+/* Milestone 3 — 窗口分页与菜单栏归因一行。 */
+"screen.overview" = "概览";
+"screen.domains" = "域名";
+"menubar.openDomains" = "打开域名视图…";
+"menubar.attribution.tunnel" = "VPN：默认路由经 %@";
+"menubar.attribution.proxy" = "代理：%@";
+"menubar.attribution.both" = "VPN 经 %@，代理 %@";
+"menubar.attribution.direct" = "未检测到 VPN 或代理";
+"menubar.attribution.unavailable" = "VPN / 代理归因不可用";

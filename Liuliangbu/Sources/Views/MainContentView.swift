@@ -58,5 +58,9 @@ struct MainContentView: View {
             }
         }
         .id(language.choice)
+        .onAppear { screen = request.screen }
+        .onChange(of: request.screen) { _, next in
+            screen = next
+        }
     }
 }

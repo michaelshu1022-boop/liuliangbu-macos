@@ -69,3 +69,13 @@
 "domain.attribution.unavailable.detail" = "The system routing and proxy settings could not be read on this Mac, so attribution is reported as unavailable rather than guessed.";
 "domain.appWebsite.title" = "App ↔ website mapping";
 "domain.appWebsite.unavailable" = "The per-connection counters do not say which app opened which connection, so an app ↔ website mapping is unavailable here. Nothing is guessed.";
+
+/* Milestone 3 — window screens and menu-bar attribution line. */
+"screen.overview" = "Overview";
+"screen.domains" = "Domains";
+"menubar.openDomains" = "Open Domains…";
+"menubar.attribution.tunnel" = "VPN: default route via %@";
+"menubar.attribution.proxy" = "Proxy: %@";
+"menubar.attribution.both" = "VPN via %@, proxy %@";
+"menubar.attribution.direct" = "No VPN or proxy detected";
+"menubar.attribution.unavailable" = "VPN / proxy attribution unavailable";
