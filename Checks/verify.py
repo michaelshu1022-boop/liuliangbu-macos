@@ -233,7 +233,7 @@ def check_brackets(path: Path) -> tuple[bool, str]:
 
 
 def main() -> int:
-    print("流量簿 / Liuliangbu — offline self-check (Milestone 2)")
+    print("流量簿 / Liuliangbu — offline self-check (Milestone 3)")
     print("=" * 58)
 
     # 1 ── Required source files
