@@ -1,0 +1,428 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		5567BEE8ED374AEFD76D3DE6 /* LiuliangbuApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/LiuliangbuApp.swift;
+			sourceTree = "<group>";
+		};
+		77CE95E82FFA0D12B2ACDA4C /* LiuliangbuApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "5567BEE8ED374AEFD76D3DE6 /* LiuliangbuApp.swift */";
+		};
+		D7250935227551683B5B6ADF /* MenuBarContentView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/MenuBar/MenuBarContentView.swift;
+			sourceTree = "<group>";
+		};
+		B384F7ACC0B5C458959E1949 /* MenuBarContentView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "D7250935227551683B5B6ADF /* MenuBarContentView.swift */";
+		};
+		698B8FBA905EBE39E44F48FC /* RateSampler.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/MenuBar/RateSampler.swift;
+			sourceTree = "<group>";
+		};
+		6E530CB9BBFD06321038A5FA /* RateSampler.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "698B8FBA905EBE39E44F48FC /* RateSampler.swift */";
+		};
+		08815EAAC43924AA79FB362D /* LanguageManager.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Preferences/LanguageManager.swift;
+			sourceTree = "<group>";
+		};
+		FBEADD83E156276C6B2FE8FB /* LanguageManager.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "08815EAAC43924AA79FB362D /* LanguageManager.swift */";
+		};
+		E3BBA87FE4C918A7B41E088E /* LocalStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Store/LocalStore.swift;
+			sourceTree = "<group>";
+		};
+		73F787CB9E0587522937E68A /* LocalStore.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "E3BBA87FE4C918A7B41E088E /* LocalStore.swift */";
+		};
+		B28823244EEB1D2E2A46955C /* TrafficModels.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Store/TrafficModels.swift;
+			sourceTree = "<group>";
+		};
+		5E473DEA28F03C64A1E4E171 /* TrafficModels.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "B28823244EEB1D2E2A46955C /* TrafficModels.swift */";
+		};
+		FB1B561A4076F41F87B31D65 /* Formatters.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Utilities/Formatters.swift;
+			sourceTree = "<group>";
+		};
+		F9260D8692407ACC82573350 /* Formatters.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "FB1B561A4076F41F87B31D65 /* Formatters.swift */";
+		};
+		EC568F7390C78AB160FE44F7 /* OverviewView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Views/OverviewView.swift;
+			sourceTree = "<group>";
+		};
+		F821EEB30D520D7B8E896B4B /* OverviewView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "EC568F7390C78AB160FE44F7 /* OverviewView.swift */";
+		};
+		B97B72BA96ED3E2F7BC6D473 /* PreferencesView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Views/PreferencesView.swift;
+			sourceTree = "<group>";
+		};
+		AB039C9EFE0EA766C06940B4 /* PreferencesView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "B97B72BA96ED3E2F7BC6D473 /* PreferencesView.swift */";
+		};
+		460A824E0F25E1CC6529B41F /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				"D7250935227551683B5B6ADF /* MenuBarContentView.swift */",
+				"698B8FBA905EBE39E44F48FC /* RateSampler.swift */",
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		A30E934FB67B5EBD8BCED69D /* Preferences */ = {
+			isa = PBXGroup;
+			children = (
+				"08815EAAC43924AA79FB362D /* LanguageManager.swift */",
+			);
+			path = Preferences;
+			sourceTree = "<group>";
+		};
+		4B47D41804D98C0060978836 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				"E3BBA87FE4C918A7B41E088E /* LocalStore.swift */",
+				"B28823244EEB1D2E2A46955C /* TrafficModels.swift */",
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		7BF9D2EB4505AEA7961B1F0E /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				"FB1B561A4076F41F87B31D65 /* Formatters.swift */",
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		2F12229D9043C973B154BA19 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				"EC568F7390C78AB160FE44F7 /* OverviewView.swift */",
+				"B97B72BA96ED3E2F7BC6D473 /* PreferencesView.swift */",
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		55FAC95D80C4DE4F3D8A4BCA /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				"460A824E0F25E1CC6529B41F /* MenuBar */",
+				"A30E934FB67B5EBD8BCED69D /* Preferences */",
+				"4B47D41804D98C0060978836 /* Store */",
+				"7BF9D2EB4505AEA7961B1F0E /* Utilities */",
+				"2F12229D9043C973B154BA19 /* Views */",
+				"5567BEE8ED374AEFD76D3DE6 /* LiuliangbuApp.swift */",
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		7BEE4456C400A9482FA27293 /* Liuliangbu */ = {
+			isa = PBXGroup;
+			children = (
+				"55FAC95D80C4DE4F3D8A4BCA /* Sources */",
+			);
+			path = Liuliangbu;
+			sourceTree = "<group>";
+		};
+		56F2E08FC1C270E5D60FBBEB /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				"5567BEE8ED374AEFD76D3DE6 /* LiuliangbuApp.swift */",
+				"D7250935227551683B5B6ADF /* MenuBarContentView.swift */",
+				"698B8FBA905EBE39E44F48FC /* RateSampler.swift */",
+				"08815EAAC43924AA79FB362D /* LanguageManager.swift */",
+				"E3BBA87FE4C918A7B41E088E /* LocalStore.swift */",
+				"B28823244EEB1D2E2A46955C /* TrafficModels.swift */",
+				"FB1B561A4076F41F87B31D65 /* Formatters.swift */",
+				"EC568F7390C78AB160FE44F7 /* OverviewView.swift */",
+				"B97B72BA96ED3E2F7BC6D473 /* PreferencesView.swift */",
+			);
+			path = .;
+			sourceTree = "<group>";
+		};
+		A732918DA5C994E03A9B43A5 /* en.lproj */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = Liuliangbu/Resources/Localization/en.lproj;
+			sourceTree = "<group>";
+		};
+		CB19214FA4F1807C90A137C4 /* en.lproj in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = "A732918DA5C994E03A9B43A5 /* en.lproj */";
+		};
+		496C8FF42C1424C36A96CB06 /* zh-Hans.lproj */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = Liuliangbu/Resources/Localization/zh-Hans.lproj;
+			sourceTree = "<group>";
+		};
+		8DD9922334025A1ACEA03CCB /* zh-Hans.lproj in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = "496C8FF42C1424C36A96CB06 /* zh-Hans.lproj */";
+		};
+		6F556E7EA4ECD9122B782F3C /* zh-Hant.lproj */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = Liuliangbu/Resources/Localization/zh-Hant.lproj;
+			sourceTree = "<group>";
+		};
+		111D7AB8C8246CAF1BC09B30 /* zh-Hant.lproj in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = "6F556E7EA4ECD9122B782F3C /* zh-Hant.lproj */";
+		};
+		0A78942F38F1B54C07A17D7D /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				"A732918DA5C994E03A9B43A5 /* en.lproj */",
+				"496C8FF42C1424C36A96CB06 /* zh-Hans.lproj */",
+				"6F556E7EA4ECD9122B782F3C /* zh-Hant.lproj */",
+			);
+			path = .;
+			sourceTree = "<group>";
+		};
+		D1EFF6D4FD9A472EAB68FC9B /* project.yml */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			path = project.yml;
+			sourceTree = "<group>";
+		};
+		7C5FAC5CC27352B03E827BAC /* README.md */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			path = README.md;
+			sourceTree = "<group>";
+		};
+		0859C7183BB52875FD16FD81 /* Checks */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = Checks;
+			sourceTree = "<group>";
+		};
+		686B47FDB85DBBF87B2F2617 /* MainGroup */ = {
+			isa = PBXGroup;
+			children = (
+				"56F2E08FC1C270E5D60FBBEB /* Sources */",
+				"0A78942F38F1B54C07A17D7D /* Resources */",
+				"D1EFF6D4FD9A472EAB68FC9B /* project.yml */",
+				"7C5FAC5CC27352B03E827BAC /* README.md */",
+				"0859C7183BB52875FD16FD81 /* Checks */",
+				"1B9EA168F012338E26A69EEA /* Products */",
+			);
+			sourceTree = "<group>";
+		};
+		14BF9129A29630CAE549069E /* Liuliangbu.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = "0";
+			path = Liuliangbu.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		1B9EA168F012338E26A69EEA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				"14BF9129A29630CAE549069E /* Liuliangbu.app */",
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FD8F57A2AC8E40D5ABB54B0E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = "2147483647";
+			files = (
+				"77CE95E82FFA0D12B2ACDA4C /* LiuliangbuApp.swift in Sources */",
+				"B384F7ACC0B5C458959E1949 /* MenuBarContentView.swift in Sources */",
+				"6E530CB9BBFD06321038A5FA /* RateSampler.swift in Sources */",
+				"FBEADD83E156276C6B2FE8FB /* LanguageManager.swift in Sources */",
+				"73F787CB9E0587522937E68A /* LocalStore.swift in Sources */",
+				"5E473DEA28F03C64A1E4E171 /* TrafficModels.swift in Sources */",
+				"F9260D8692407ACC82573350 /* Formatters.swift in Sources */",
+				"F821EEB30D520D7B8E896B4B /* OverviewView.swift in Sources */",
+				"AB039C9EFE0EA766C06940B4 /* PreferencesView.swift in Sources */",
+			);
+			runOnlyForDeploymentPostprocessing = "0";
+		};
+		385FA6ADF7FC59A7D15C7503 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = "2147483647";
+			files = (
+				"CB19214FA4F1807C90A137C4 /* en.lproj in Resources */",
+				"8DD9922334025A1ACEA03CCB /* zh-Hans.lproj in Resources */",
+				"111D7AB8C8246CAF1BC09B30 /* zh-Hant.lproj in Resources */",
+			);
+			runOnlyForDeploymentPostprocessing = "0";
+		};
+		77A7AD64EBE62F75A56A4B32 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = "2147483647";
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = "0";
+		};
+		73D7835E24F8B45F6A23169E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_DYNAMIC_NO_PIC = NO;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = -Onone;
+				MACOSX_DEPLOYMENT_TARGET = "14.0";
+			};
+			name = Debug;
+		};
+		228E159C5EDE7A50858C4DC2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf-with-dsym;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				MACOSX_DEPLOYMENT_TARGET = "14.0";
+			};
+			name = Release;
+		};
+		5485A6FD8DED69C8A403669B /* ProjectConfigs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				"73D7835E24F8B45F6A23169E /* Debug */",
+				"228E159C5EDE7A50858C4DC2 /* Release */",
+			);
+			defaultConfigurationIsVisible = "0";
+			defaultConfigurationName = Release;
+		};
+		8704D13F57BB4EFD27C621D5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.liuliangbu;
+				PRODUCT_NAME = Liuliangbu;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = "14.0";
+				SDKROOT = macosx;
+				SWIFT_VERSION = "5.0";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				ENABLE_HARDENED_RUNTIME = YES;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				CURRENT_PROJECT_VERSION = "1";
+				MARKETING_VERSION = "0.1.0";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+			};
+			name = Debug;
+		};
+		D2BB1168702E1E2BEC1DFC3E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.liuliangbu;
+				PRODUCT_NAME = Liuliangbu;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = "14.0";
+				SDKROOT = macosx;
+				SWIFT_VERSION = "5.0";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				ENABLE_HARDENED_RUNTIME = YES;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				CURRENT_PROJECT_VERSION = "1";
+				MARKETING_VERSION = "0.1.0";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+			};
+			name = Release;
+		};
+		C30B396D983D7C788C886FA8 /* TargetConfigs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				"8704D13F57BB4EFD27C621D5 /* Debug */",
+				"D2BB1168702E1E2BEC1DFC3E /* Release */",
+			);
+			defaultConfigurationIsVisible = "0";
+			defaultConfigurationName = Release;
+		};
+		0B8E17B25A5EEB74CB0EDB31 /* Liuliangbu */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = "C30B396D983D7C788C886FA8 /* TargetConfigs */";
+			buildPhases = (
+				"FD8F57A2AC8E40D5ABB54B0E /* Sources */",
+				"77A7AD64EBE62F75A56A4B32 /* Frameworks */",
+				"385FA6ADF7FC59A7D15C7503 /* Resources */",
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Liuliangbu;
+			productName = Liuliangbu;
+			productReference = "14BF9129A29630CAE549069E /* Liuliangbu.app */";
+			productType = com.apple.product-type.application;
+		};
+		5CE667161E1E21EC4FD2FE6F /* Project */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = "1";
+				LastSwiftUpdateCheck = "1500";
+				LastUpgradeCheck = "1500";
+			};
+			buildConfigurationList = "5485A6FD8DED69C8A403669B /* ProjectConfigs */";
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = "0";
+			knownRegions = (
+				en,
+				zh-Hans,
+				zh-Hant,
+				Base,
+			);
+			mainGroup = "686B47FDB85DBBF87B2F2617 /* MainGroup */";
+			productRefGroup = "1B9EA168F012338E26A69EEA /* Products */";
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				"0B8E17B25A5EEB74CB0EDB31 /* Liuliangbu */",
+			);
+		};
+	};
+	rootObject = 5CE667161E1E21EC4FD2FE6F /* Project */;
+}

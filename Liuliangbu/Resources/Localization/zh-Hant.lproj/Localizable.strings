@@ -1,0 +1,32 @@
+/* 流量簿 / Liuliangbu — 繁體中文字串。 */
+
+"app.name" = "流量簿";
+"window.title" = "流量簿";
+"overview.title" = "概覽";
+"overview.subtitle" = "本機網路用量";
+"overview.periodTotals" = "週期合計";
+"overview.upload" = "上傳";
+"overview.download" = "下載";
+"overview.total" = "總計";
+"overview.topApps" = "熱門應用";
+"overview.topApps.empty" = "尚未記錄任何應用程式。";
+"overview.placeholderNote" = "即時取樣接通前顯示的是佔位資料。";
+"period.today" = "今日";
+"period.week" = "本週";
+"period.month" = "本月";
+"overview.privacy.title" = "資料只留在這台 Mac 上";
+"overview.privacy.body" = "所有流量都在本機分析。沒有帳號、無需登入，也不會上傳你的流量資料。";
+"menubar.currentSpeed" = "目前速率";
+"menubar.openOverview" = "開啟概覽";
+"menubar.preferences" = "偏好設定…";
+"menubar.localOnlyNote" = "僅本機執行，資料不會離開這台 Mac。";
+"menubar.quit" = "結束流量簿";
+"menubar.placeholderNotice" = "目前顯示的是佔位速率";
+"settings.language" = "語言";
+"settings.language.footer" = "跟隨系統，或為這個應用程式強制指定一種語言。";
+"settings.privacy" = "隱私";
+"settings.privacySummary" = "流量簿只在你的裝置上分析流量。無帳號，不上傳。";
+"language.system" = "跟隨系統";
+"language.zhHans" = "简体中文";
+"language.zhHant" = "繁體中文";
+"language.en" = "English";

@@ -1,0 +1,32 @@
+/* 流量簿 / Liuliangbu — 简体中文字符串。 */
+
+"app.name" = "流量簿";
+"window.title" = "流量簿";
+"overview.title" = "概览";
+"overview.subtitle" = "本机网络用量";
+"overview.periodTotals" = "周期合计";
+"overview.upload" = "上传";
+"overview.download" = "下载";
+"overview.total" = "总计";
+"overview.topApps" = "热门应用";
+"overview.topApps.empty" = "还没有记录到任何应用。";
+"overview.placeholderNote" = "实时采样接入前显示的是占位数据。";
+"period.today" = "今日";
+"period.week" = "本周";
+"period.month" = "本月";
+"overview.privacy.title" = "数据只留在这台 Mac 上";
+"overview.privacy.body" = "所有流量都在本机分析。没有账号、无需登录，也不会上传你的流量数据。";
+"menubar.currentSpeed" = "当前速率";
+"menubar.openOverview" = "打开概览";
+"menubar.preferences" = "偏好设置…";
+"menubar.localOnlyNote" = "仅本地运行，数据不会离开这台 Mac。";
+"menubar.quit" = "退出流量簿";
+"menubar.placeholderNotice" = "当前显示的是占位速率";
+"settings.language" = "语言";
+"settings.language.footer" = "跟随系统，或为这个应用强制指定一种语言。";
+"settings.privacy" = "隐私";
+"settings.privacySummary" = "流量簿只在你的设备上分析流量。无账号，不上传。";
+"language.system" = "跟随系统";
+"language.zhHans" = "简体中文";
+"language.zhHant" = "繁體中文";
+"language.en" = "English";

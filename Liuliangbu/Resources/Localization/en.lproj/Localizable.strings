@@ -1,0 +1,32 @@
+/* 流量簿 / Liuliangbu — English base strings. */
+
+"app.name" = "Liuliangbu";
+"window.title" = "Liuliangbu";
+"overview.title" = "Overview";
+"overview.subtitle" = "Network usage on this Mac";
+"overview.periodTotals" = "Period totals";
+"overview.upload" = "Upload";
+"overview.download" = "Download";
+"overview.total" = "Total";
+"overview.topApps" = "Top Apps";
+"overview.topApps.empty" = "No apps recorded yet.";
+"overview.placeholderNote" = "Placeholder numbers until live sampling is wired up.";
+"period.today" = "Today";
+"period.week" = "This Week";
+"period.month" = "This Month";
+"overview.privacy.title" = "Your data stays on this Mac";
+"overview.privacy.body" = "All traffic is analysed locally on your device. There is no account, no sign-in and no upload of your traffic data.";
+"menubar.currentSpeed" = "Current speed";
+"menubar.openOverview" = "Open Overview";
+"menubar.preferences" = "Preferences…";
+"menubar.localOnlyNote" = "Local-only. Nothing leaves this Mac.";
+"menubar.quit" = "Quit Liuliangbu";
+"menubar.placeholderNotice" = "Showing a placeholder reading";
+"settings.language" = "Language";
+"settings.language.footer" = "Follow the system or force a language for this app.";
+"settings.privacy" = "Privacy";
+"settings.privacySummary" = "Liuliangbu analyses your traffic only on this device. No account. No uploads.";
+"language.system" = "Follow System";
+"language.zhHans" = "Simplified Chinese";
+"language.zhHant" = "Traditional Chinese";
+"language.en" = "English";
