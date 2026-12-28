@@ -30,6 +30,17 @@ struct AppUsageRollup: Identifiable, Sendable, Equatable {
 }
 
 /// One column of the hourly distribution.
+/// One domain's usage over a period, rolled up from hourly history.
+struct DomainUsageRollup: Identifiable, Sendable, Equatable {
+    let id: String
+    let domain: String
+    let address: String
+    let uploadBytes: Double
+    let downloadBytes: Double
+
+    var totalBytes: Double { uploadBytes + downloadBytes }
+}
+
 struct HourlyBucket: Identifiable, Sendable, Equatable {
     /// Start of the hour this bucket represents.
     let hourStart: Date
@@ -55,6 +66,38 @@ enum HistoryQuery {
     }
 
     /// Per-app totals for the period, biggest first.
+    /// Rolls per-domain hourly rows up into the period's top domains.
+    static func domainRollups(from buckets: [DomainHourlyUsage],
+                              period: TrafficPeriod,
+                              now: Date = Date(),
+                              limit: Int = 12) -> [DomainUsageRollup] {
+        let lower = HistoryRecorder.start(of: period, now: now)
+        var byDomain: [String: DomainUsageRollup] = [:]
+
+        for bucket in buckets where bucket.hourStart >= lower && bucket.hourStart <= now {
+            var entry = byDomain[bucket.domain] ?? DomainUsageRollup(
+                id: bucket.domain,
+                domain: bucket.domain,
+                address: bucket.address,
+                uploadBytes: 0,
+                downloadBytes: 0
+            )
+            byDomain[bucket.domain] = DomainUsageRollup(
+                id: entry.id,
+                domain: entry.domain,
+                address: bucket.address,
+                uploadBytes: entry.uploadBytes + bucket.uploadBytes,
+                downloadBytes: entry.downloadBytes + bucket.downloadBytes
+            )
+        }
+
+        return byDomain.values
+            .filter { $0.totalBytes > 0 }
+            .sorted { $0.totalBytes > $1.totalBytes }
+            .prefix(limit)
+            .map { $0 }
+    }
+
     static func appRollups(from buckets: [AppHourlyUsage],
                            period: TrafficPeriod,
                            now: Date = Date(),
