@@ -9,14 +9,29 @@
 "overview.download" = "Download";
 "overview.total" = "Total";
 "overview.topApps" = "Top Apps";
-"overview.topApps.empty" = "No apps recorded yet.";
-"overview.placeholderNote" = "Placeholder numbers until live sampling is wired up.";
+"overview.topApps.empty" = "No apps recorded yet for this period.";
+"overview.placeholderNote" = "The system interface counters could not be read, so the speed shown is a placeholder.";
+"overview.history.empty" = "Nothing recorded yet for this period. Live sampling fills this in as the app runs.";
 "period.today" = "Today";
 "period.week" = "This Week";
 "period.month" = "This Month";
 "overview.privacy.title" = "Your data stays on this Mac";
 "overview.privacy.body" = "All traffic is analysed locally on your device. There is no account, no sign-in and no upload of your traffic data.";
+
+"apps.live.title" = "Live per-app traffic";
+"apps.live.starting" = "Reading per-process counters…";
+"apps.live.empty" = "No app is moving data right now.";
+"apps.live.unavailable" = "Per-app traffic is unavailable";
+"apps.live.unavailable.detail" = "The system per-process network counters could not be read on this Mac. No numbers are shown rather than inventing them.";
+"apps.live.source.system" = "From this Mac's process counters";
+
+"history.hourly.title" = "Hourly distribution";
+"history.hourly.axis" = "Time";
+"history.hourly.empty" = "No history for this period yet.";
+"history.hourly.accessibility" = "Stacked hourly upload and download usage for the selected period";
+
 "menubar.currentSpeed" = "Current speed";
+"menubar.topApp" = "Busiest app right now";
 "menubar.openOverview" = "Open Overview";
 "menubar.preferences" = "Preferences…";
 "menubar.localOnlyNote" = "Local-only. Nothing leaves this Mac.";

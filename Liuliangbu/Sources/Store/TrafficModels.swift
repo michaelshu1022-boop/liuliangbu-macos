@@ -5,17 +5,17 @@
 //  The offline data model. Everything here is local: there is no networking
 //  code in this file, no analytics, no accounts.
 //
+//  Milestone 1 kept invented placeholder rows here. Milestone 2 removed them:
+//  live values now come from RateSampler (whole Mac) and AppTrafficSampler
+//  (per process), and history lives in HistoryModels.swift.
+//
 
 import Foundation
 import SwiftData
 
 // MARK: - A single traffic sample
 
-/// One measurement of the network speed at a point in time.
-///
-/// Milestone 1 stores a placeholder sample series so the Overview screen has
-/// something to show. Later milestones will replace the placeholder values
-/// with real per-interface / per-process counters.
+/// One measurement of the whole-Mac network speed at a point in time.
 @Model
 final class TrafficSample {
     /// When the sample was taken.
@@ -24,7 +24,7 @@ final class TrafficSample {
     var uploadBytesPerSecond: Double
     /// Bytes per second downloaded (↓) at that moment.
     var downloadBytesPerSecond: Double
-    /// Interface the numbers belong to, e.g. "en0". Empty for placeholders.
+    /// Interface the numbers belong to, e.g. "en0". Empty when unknown.
     var interfaceName: String
 
     init(timestamp: Date,
@@ -40,10 +40,11 @@ final class TrafficSample {
 
 // MARK: - Per-application totals
 
-/// How much traffic one application used over one period.
+/// A rolled-up per-application total, kept for future long-range summaries.
 ///
-/// Placeholder rows are created on first launch so "Top Apps" has content
-/// before real per-process accounting exists.
+/// Milestone 2 fills the Top Apps list from `AppHourlyUsage` (history buckets)
+/// rather than from this table, so this type is only here for the data model
+/// shape that later milestones (export, per-app quota) will use.
 @Model
 final class AppTrafficSummary {
     /// Display name of the application.
@@ -71,36 +72,4 @@ final class AppTrafficSummary {
 
     /// Upload + download, used for ranking.
     var totalBytes: Double { uploadBytes + downloadBytes }
-}
-
-// MARK: - Sample data (clearly a placeholder)
-
-/// Seed values used on first launch so the UI is not empty.
-/// The values are invented; they are labelled as placeholders in the UI.
-enum PlaceholderData {
-    static func samples(now: Date = Date()) -> [TrafficSample] {
-        let base: [(Double, Double)] = [
-            (12_400, 82_000), (18_900, 96_500), (9_800, 64_200),
-            (22_100, 140_000), (15_600, 118_400), (6_300, 74_900)
-        ]
-        return base.enumerated().map { index, pair in
-            TrafficSample(
-                timestamp: now.addingTimeInterval(Double(-index) * 5),
-                uploadBytesPerSecond: pair.0,
-                downloadBytesPerSecond: pair.1,
-                interfaceName: "en0"
-            )
-        }
-    }
-
-    static func summaries(period: String) -> [AppTrafficSummary] {
-        [
-            AppTrafficSummary(appName: "Safari", bundleIdentifier: "com.apple.Safari",
-                              uploadBytes: 4_200_000, downloadBytes: 61_300_000, period: period),
-            AppTrafficSummary(appName: "Messages", bundleIdentifier: "com.apple.MobileSMS",
-                              uploadBytes: 12_800_000, downloadBytes: 8_900_000, period: period),
-            AppTrafficSummary(appName: "Music", bundleIdentifier: "com.apple.Music",
-                              uploadBytes: 900_000, downloadBytes: 19_500_000, period: period)
-        ]
-    }
 }

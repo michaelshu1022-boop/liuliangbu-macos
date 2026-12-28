@@ -45,6 +45,46 @@
 			isa = PBXBuildFile;
 			fileRef = "08815EAAC43924AA79FB362D /* LanguageManager.swift */";
 		};
+		E352C396A7337AE55EB5640B /* AppTrafficSampler.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Store/AppTrafficSampler.swift;
+			sourceTree = "<group>";
+		};
+		190A8279B6467FB2B68F0D8B /* AppTrafficSampler.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "E352C396A7337AE55EB5640B /* AppTrafficSampler.swift */";
+		};
+		D2D9D25F674E272E3D88874E /* HistoryModels.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Store/HistoryModels.swift;
+			sourceTree = "<group>";
+		};
+		57ECABD85D791434D457B313 /* HistoryModels.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "D2D9D25F674E272E3D88874E /* HistoryModels.swift */";
+		};
+		3772DE88D85FD87D48289518 /* HistoryQuery.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Store/HistoryQuery.swift;
+			sourceTree = "<group>";
+		};
+		40B2472DC44E2AF167C59C09 /* HistoryQuery.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "3772DE88D85FD87D48289518 /* HistoryQuery.swift */";
+		};
+		888441667AEFD4D606AFF95E /* HistoryRecorder.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Store/HistoryRecorder.swift;
+			sourceTree = "<group>";
+		};
+		D05F3E11B1C80B86E670A9CA /* HistoryRecorder.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "888441667AEFD4D606AFF95E /* HistoryRecorder.swift */";
+		};
 		E3BBA87FE4C918A7B41E088E /* LocalStore.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -55,6 +95,16 @@
 			isa = PBXBuildFile;
 			fileRef = "E3BBA87FE4C918A7B41E088E /* LocalStore.swift */";
 		};
+		EF7E507804E0E1687E3FF79D /* ProcessTrafficReader.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Store/ProcessTrafficReader.swift;
+			sourceTree = "<group>";
+		};
+		11EFCC6493E6CD0998BDF8A8 /* ProcessTrafficReader.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "EF7E507804E0E1687E3FF79D /* ProcessTrafficReader.swift */";
+		};
 		B28823244EEB1D2E2A46955C /* TrafficModels.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -64,6 +114,16 @@
 		5E473DEA28F03C64A1E4E171 /* TrafficModels.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = "B28823244EEB1D2E2A46955C /* TrafficModels.swift */";
+		};
+		88A36B5E70B5A44B200BB376 /* TrafficMonitor.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Store/TrafficMonitor.swift;
+			sourceTree = "<group>";
+		};
+		33C2C031A5F5C81BEE4E7235 /* TrafficMonitor.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "88A36B5E70B5A44B200BB376 /* TrafficMonitor.swift */";
 		};
 		FB1B561A4076F41F87B31D65 /* Formatters.swift */ = {
 			isa = PBXFileReference;
@@ -115,8 +175,14 @@
 		4B47D41804D98C0060978836 /* Store */ = {
 			isa = PBXGroup;
 			children = (
+				"E352C396A7337AE55EB5640B /* AppTrafficSampler.swift */",
+				"D2D9D25F674E272E3D88874E /* HistoryModels.swift */",
+				"3772DE88D85FD87D48289518 /* HistoryQuery.swift */",
+				"888441667AEFD4D606AFF95E /* HistoryRecorder.swift */",
 				"E3BBA87FE4C918A7B41E088E /* LocalStore.swift */",
+				"EF7E507804E0E1687E3FF79D /* ProcessTrafficReader.swift */",
 				"B28823244EEB1D2E2A46955C /* TrafficModels.swift */",
+				"88A36B5E70B5A44B200BB376 /* TrafficMonitor.swift */",
 			);
 			path = Store;
 			sourceTree = "<group>";
@@ -166,8 +232,14 @@
 				"D7250935227551683B5B6ADF /* MenuBarContentView.swift */",
 				"698B8FBA905EBE39E44F48FC /* RateSampler.swift */",
 				"08815EAAC43924AA79FB362D /* LanguageManager.swift */",
+				"E352C396A7337AE55EB5640B /* AppTrafficSampler.swift */",
+				"D2D9D25F674E272E3D88874E /* HistoryModels.swift */",
+				"3772DE88D85FD87D48289518 /* HistoryQuery.swift */",
+				"888441667AEFD4D606AFF95E /* HistoryRecorder.swift */",
 				"E3BBA87FE4C918A7B41E088E /* LocalStore.swift */",
+				"EF7E507804E0E1687E3FF79D /* ProcessTrafficReader.swift */",
 				"B28823244EEB1D2E2A46955C /* TrafficModels.swift */",
+				"88A36B5E70B5A44B200BB376 /* TrafficMonitor.swift */",
 				"FB1B561A4076F41F87B31D65 /* Formatters.swift */",
 				"EC568F7390C78AB160FE44F7 /* OverviewView.swift */",
 				"B97B72BA96ED3E2F7BC6D473 /* PreferencesView.swift */",
@@ -268,8 +340,14 @@
 				"B384F7ACC0B5C458959E1949 /* MenuBarContentView.swift in Sources */",
 				"6E530CB9BBFD06321038A5FA /* RateSampler.swift in Sources */",
 				"FBEADD83E156276C6B2FE8FB /* LanguageManager.swift in Sources */",
+				"190A8279B6467FB2B68F0D8B /* AppTrafficSampler.swift in Sources */",
+				"57ECABD85D791434D457B313 /* HistoryModels.swift in Sources */",
+				"40B2472DC44E2AF167C59C09 /* HistoryQuery.swift in Sources */",
+				"D05F3E11B1C80B86E670A9CA /* HistoryRecorder.swift in Sources */",
 				"73F787CB9E0587522937E68A /* LocalStore.swift in Sources */",
+				"11EFCC6493E6CD0998BDF8A8 /* ProcessTrafficReader.swift in Sources */",
 				"5E473DEA28F03C64A1E4E171 /* TrafficModels.swift in Sources */",
+				"33C2C031A5F5C81BEE4E7235 /* TrafficMonitor.swift in Sources */",
 				"F9260D8692407ACC82573350 /* Formatters.swift in Sources */",
 				"F821EEB30D520D7B8E896B4B /* OverviewView.swift in Sources */",
 				"AB039C9EFE0EA766C06940B4 /* PreferencesView.swift in Sources */",

@@ -8,9 +8,10 @@
 //  menu bar as a `MenuBarExtra`. It is NOT a website: no HTML, no web view and
 //  no local web server.
 //
-//  Two scenes:
-//   • a status item in the menu bar showing the live ↑ ↓ speed and a short menu
-//   • a normal main window (opened from that menu) with the Overview screen
+//  Scenes:
+//   • a status item in the menu bar showing the whole-Mac live ↑ ↓ speed
+//   • a main window (opened from that menu) with the Overview screen
+//   • the Settings window (⌘,)
 //
 
 import SwiftUI
@@ -32,13 +33,13 @@ struct LiuliangbuApp: App {
 
     /// The offline data store (SwiftData, on this Mac only).
     @State private var store = LocalStore()
-    /// Samples the interface counters once a second.
-    @State private var sampler = RateSampler()
+    /// Whole-Mac rate sampler + per-app sampler + history recorder.
+    @State private var monitor = TrafficMonitor()
 
     var body: some Scene {
         // ── Menu bar item ─────────────────────────────────────────────────
         MenuBarExtra {
-            MenuBarContentView(sampler: sampler)
+            MenuBarContentView(monitor: monitor)
         } label: {
             // Compact live speed: ↑ 18.0 KB/s  ↓ 96.0 KB/s
             Text(menuBarLabel)
@@ -48,10 +49,11 @@ struct LiuliangbuApp: App {
 
         // ── Main window ───────────────────────────────────────────────────
         Window(L.t("window.title"), id: "main") {
-            OverviewView(sampler: sampler)
+            OverviewView(monitor: monitor)
         }
         .modelContainer(store.container)
-        .defaultSize(width: 720, height: 560)
+        .defaultSize(width: 760, height: 720)
+        .onAppear { monitor.start() }
 
         // ── Settings window (⌘,) ──────────────────────────────────────────
         Settings {
@@ -59,10 +61,11 @@ struct LiuliangbuApp: App {
         }
     }
 
-    /// The text drawn next to the menu bar icon.
+    /// The text drawn next to the menu bar icon (whole-Mac rate).
     private var menuBarLabel: String {
-        let upload = ByteFormat.rate(sampler.reading.uploadBytesPerSecond)
-        let download = ByteFormat.rate(sampler.reading.downloadBytesPerSecond)
+        let reading = monitor.rateSampler.reading
+        let upload = ByteFormat.rate(reading.uploadBytesPerSecond)
+        let download = ByteFormat.rate(reading.downloadBytesPerSecond)
         return "↑ \(upload)  ↓ \(download)"
     }
 }

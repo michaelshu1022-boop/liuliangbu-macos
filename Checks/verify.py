@@ -72,6 +72,13 @@ REQUIRED_SOURCES = {
     "traffic models (TrafficModels.swift)": APP / "Liuliangbu/Sources/Store/TrafficModels.swift",
     "local store (LocalStore.swift)": APP / "Liuliangbu/Sources/Store/LocalStore.swift",
     "formatters (Formatters.swift)": APP / "Liuliangbu/Sources/Utilities/Formatters.swift",
+    # ── Milestone 2: per-app traffic and local history ──────────────────────
+    "per-process counters (ProcessTrafficReader.swift)": APP / "Liuliangbu/Sources/Store/ProcessTrafficReader.swift",
+    "per-app sampler (AppTrafficSampler.swift)": APP / "Liuliangbu/Sources/Store/AppTrafficSampler.swift",
+    "history models (HistoryModels.swift)": APP / "Liuliangbu/Sources/Store/HistoryModels.swift",
+    "history recorder (HistoryRecorder.swift)": APP / "Liuliangbu/Sources/Store/HistoryRecorder.swift",
+    "history queries (HistoryQuery.swift)": APP / "Liuliangbu/Sources/Store/HistoryQuery.swift",
+    "traffic monitor (TrafficMonitor.swift)": APP / "Liuliangbu/Sources/Store/TrafficMonitor.swift",
 }
 
 LOCALIZATION_FILES = {
@@ -94,6 +101,20 @@ REQUIRED_KEYS = [
     "settings.language",   # language setting
     "menubar.currentSpeed",   # menu bar
     "overview.topApps.empty", # empty state
+    # ── Milestone 2: per-app traffic ────────────────────────────────────────
+    "apps.live.title",
+    "apps.live.starting",
+    "apps.live.empty",
+    "apps.live.unavailable",
+    "apps.live.unavailable.detail",
+    "apps.live.source.system",
+    "menubar.topApp",
+    # ── Milestone 2: local history ──────────────────────────────────────────
+    "overview.history.empty",
+    "history.hourly.title",
+    "history.hourly.axis",
+    "history.hourly.empty",
+    "history.hourly.accessibility",
 ]
 
 
@@ -170,7 +191,7 @@ def check_brackets(path: Path) -> tuple[bool, str]:
 
 
 def main() -> int:
-    print("流量簿 / Liuliangbu — offline self-check (Milestone 1)")
+    print("流量簿 / Liuliangbu — offline self-check (Milestone 2)")
     print("=" * 58)
 
     # 1 ── Required source files
@@ -241,6 +262,97 @@ def main() -> int:
             offenders.append(str(file.relative_to(APP)))
     check(not offenders, "no ByteTally branding anywhere in app/"
                          + (f" (found in: {', '.join(offenders)})" if offenders else ""))
+
+    # 6 ── Milestone 2: per-app traffic is really collected, or honestly marked
+    print("\n[6] Per-app traffic (real collection path, honest fallback)")
+    reader = APP / "Liuliangbu/Sources/Store/ProcessTrafficReader.swift"
+    sampler = APP / "Liuliangbu/Sources/Store/AppTrafficSampler.swift"
+    overview = APP / "Liuliangbu/Sources/Views/OverviewView.swift"
+    if reader.is_file() and sampler.is_file() and overview.is_file():
+        reader_text = reader.read_text(encoding="utf-8")
+        sampler_text = sampler.read_text(encoding="utf-8")
+        overview_text = overview.read_text(encoding="utf-8")
+
+        # The real path drives the system per-process tool, not invented numbers.
+        check("/usr/bin/nettop" in reader_text, "per-process reader uses the system nettop tool")
+        check("bytes_in" in reader_text and "bytes_out" in reader_text,
+              "per-process reader parses the real byte counters")
+        check("ProcessTrafficError" in reader_text,
+              "per-process reader reports failures as typed errors")
+
+        # The sampler must distinguish measured from unavailable.
+        check("case measuring" in sampler_text and "case unavailable" in sampler_text,
+              "per-app sampler has explicit measuring / unavailable states")
+        check("apps.live.unavailable" in overview_text,
+              "overview shows an explicit unavailable notice")
+
+        # No invented per-app numbers.
+        for invented in ("Safari", "Messages", "PlaceholderData"):
+            check(invented not in sampler_text and invented not in overview_text,
+                  f"per-app view does not hard-code placeholder app '{invented}'")
+
+    # 7 ── Milestone 2: history is persisted locally and period-driven
+    print("\n[7] Local history (today / week / month + hourly distribution)")
+    history_models = APP / "Liuliangbu/Sources/Store/HistoryModels.swift"
+    history_recorder = APP / "Liuliangbu/Sources/Store/HistoryRecorder.swift"
+    history_query = APP / "Liuliangbu/Sources/Store/HistoryQuery.swift"
+    local_store = APP / "Liuliangbu/Sources/Store/LocalStore.swift"
+    if history_models.is_file() and history_recorder.is_file() \
+            and history_query.is_file() and local_store.is_file():
+        models_text = history_models.read_text(encoding="utf-8")
+        recorder_text = history_recorder.read_text(encoding="utf-8")
+        query_text = history_query.read_text(encoding="utf-8")
+        store_text = local_store.read_text(encoding="utf-8")
+
+        check("@Model" in models_text and "class HourlyUsage" in models_text,
+              "machine-wide hourly history model exists")
+        check("class AppHourlyUsage" in models_text,
+              "per-app hourly history model exists")
+        check("context.insert" in recorder_text and "context.save" in recorder_text,
+              "history recorder writes into the local SwiftData context")
+        check("HourlyUsage.self" in store_text and "AppHourlyUsage.self" in store_text,
+              "local store's schema includes the history models")
+        check("case .today" in recorder_text and "case .week" in recorder_text
+              and "case .month" in recorder_text,
+              "history period boundaries cover today / week / month")
+        check("HourlyBucket" in query_text, "history query builds an hourly distribution")
+
+    # 8 ── Localization keys used in Swift actually exist
+    print("\n[8] Every L.t(\"key\") used in Swift exists in all three languages")
+    en_table = tables.get("English", {})
+    used_keys: set[str] = set()
+    for swift in swift_files:
+        for match in re.finditer(r'L\.t\("([A-Za-z0-9._]+)"\)',
+                                 swift.read_text(encoding="utf-8")):
+            used_keys.add(match.group(1))
+    check(len(used_keys) > 0, "found L.t(...) keys in the Swift sources")
+    if en_table:
+        unknown = sorted(used_keys - set(en_table))
+        check(not unknown,
+              "no L.t(...) key is missing from the English table"
+              + (f" (unknown: {', '.join(unknown)})" if unknown else ""))
+        for label, table in tables.items():
+            if label == "English":
+                continue
+            missing_used = sorted(used_keys - set(table))
+            check(not missing_used,
+                  f"{label}: no L.t(...) key is missing from the table"
+                  + (f" (missing: {', '.join(missing_used)})" if missing_used else ""))
+
+    # 9 ── Still local-only: no networking code, no upload of traffic data
+    print("\n[9] Local-only (no networking / no upload)")
+    network_markers = ("URLSession", "NWConnection", "CFStreamCreate", "URLRequest")
+    network_hits: list[str] = []
+    for swift in swift_files:
+        text = swift.read_text(encoding="utf-8")
+        if any(marker in text for marker in network_markers):
+            network_hits.append(str(swift.relative_to(APP)))
+    check(not network_hits,
+          "no networking calls in the Swift sources"
+          + (f" (found in: {', '.join(network_hits)})" if network_hits else ""))
+    reader_text = reader.read_text(encoding="utf-8") if reader.is_file() else ""
+    check("Process()" in reader_text,
+          "the system per-process tool is launched locally with Process()")
 
     # ── Result
     print("\n" + "=" * 58)

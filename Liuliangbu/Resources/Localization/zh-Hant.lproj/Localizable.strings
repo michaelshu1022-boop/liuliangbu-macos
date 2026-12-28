@@ -9,14 +9,29 @@
 "overview.download" = "下載";
 "overview.total" = "總計";
 "overview.topApps" = "熱門應用";
-"overview.topApps.empty" = "尚未記錄任何應用程式。";
-"overview.placeholderNote" = "即時取樣接通前顯示的是佔位資料。";
+"overview.topApps.empty" = "這個週期還沒有記錄到任何應用程式。";
+"overview.placeholderNote" = "讀取不到系統介面計數器，目前顯示的速率是佔位值。";
+"overview.history.empty" = "這個週期還沒有記錄。應用程式執行時，即時取樣會自動把資料填進來。";
 "period.today" = "今日";
 "period.week" = "本週";
 "period.month" = "本月";
 "overview.privacy.title" = "資料只留在這台 Mac 上";
 "overview.privacy.body" = "所有流量都在本機分析。沒有帳號、無需登入，也不會上傳你的流量資料。";
+
+"apps.live.title" = "依應用程式的即時流量";
+"apps.live.starting" = "正在讀取依行程計數器…";
+"apps.live.empty" = "目前沒有應用程式在收發資料。";
+"apps.live.unavailable" = "依應用程式的流量無法取得";
+"apps.live.unavailable.detail" = "在這台 Mac 上讀不到系統的依行程網路計數器。這裡不顯示任何數字，也不會用編造的數值代替。";
+"apps.live.source.system" = "取自本機行程計數器";
+
+"history.hourly.title" = "按小時分布";
+"history.hourly.axis" = "時間";
+"history.hourly.empty" = "這個週期還沒有歷史資料。";
+"history.hourly.accessibility" = "所選週期內按小時堆疊的上傳與下載用量";
+
 "menubar.currentSpeed" = "目前速率";
+"menubar.topApp" = "此刻最忙的應用程式";
 "menubar.openOverview" = "開啟概覽";
 "menubar.preferences" = "偏好設定…";
 "menubar.localOnlyNote" = "僅本機執行，資料不會離開這台 Mac。";
