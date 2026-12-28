@@ -205,6 +205,16 @@
 			isa = PBXBuildFile;
 			fileRef = "80428A9492A3E38F6BAA2CDB /* MainContentView.swift */";
 		};
+		38B83DD81934669963A960D3 /* MainScreenRequest.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Views/MainScreenRequest.swift;
+			sourceTree = "<group>";
+		};
+		D9D525A3904A08A60A0238A1 /* MainScreenRequest.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "38B83DD81934669963A960D3 /* MainScreenRequest.swift */";
+		};
 		EC568F7390C78AB160FE44F7 /* OverviewView.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -275,6 +285,7 @@
 			children = (
 				"3D0C7509002A952930E23783 /* DomainView.swift */",
 				"80428A9492A3E38F6BAA2CDB /* MainContentView.swift */",
+				"38B83DD81934669963A960D3 /* MainScreenRequest.swift */",
 				"EC568F7390C78AB160FE44F7 /* OverviewView.swift */",
 				"B97B72BA96ED3E2F7BC6D473 /* PreferencesView.swift */",
 			);
@@ -325,6 +336,7 @@
 				"FB1B561A4076F41F87B31D65 /* Formatters.swift */",
 				"3D0C7509002A952930E23783 /* DomainView.swift */",
 				"80428A9492A3E38F6BAA2CDB /* MainContentView.swift */",
+				"38B83DD81934669963A960D3 /* MainScreenRequest.swift */",
 				"EC568F7390C78AB160FE44F7 /* OverviewView.swift */",
 				"B97B72BA96ED3E2F7BC6D473 /* PreferencesView.swift */",
 			);
@@ -440,6 +452,7 @@
 				"F9260D8692407ACC82573350 /* Formatters.swift in Sources */",
 				"BA04F4FA0AD9812D40A75737 /* DomainView.swift in Sources */",
 				"F4D0FF71AA04E8A1921F2200 /* MainContentView.swift in Sources */",
+				"D9D525A3904A08A60A0238A1 /* MainScreenRequest.swift in Sources */",
 				"F821EEB30D520D7B8E896B4B /* OverviewView.swift in Sources */",
 				"AB039C9EFE0EA766C06940B4 /* PreferencesView.swift in Sources */",
 			);

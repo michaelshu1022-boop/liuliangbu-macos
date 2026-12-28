@@ -32,6 +32,7 @@ struct MainContentView: View {
 
     @State private var screen: MainScreen = .overview
     @State private var language = LanguageManager.shared
+    @State private var request = MainScreenRequest.shared
 
     var body: some View {
         VStack(spacing: 0) {

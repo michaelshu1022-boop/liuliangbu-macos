@@ -90,7 +90,41 @@ struct MenuBarContentView: View {
 
         Divider()
 
+        // Milestone 3: a one-line VPN / proxy attribution status, or the
+        // honest "unavailable" line when the system signals cannot be read.
+        switch monitor.proxySampler.attribution {
+        case .tunnel(let name):
+            Text(String(format: L.t("menubar.attribution.tunnel"), name))
+                .font(.caption2)
+                .foregroundStyle(.green)
+        case .proxy(let description):
+            Text(String(format: L.t("menubar.attribution.proxy"), description))
+                .font(.caption2)
+                .foregroundStyle(.orange)
+        case .tunnelAndProxy(let name, let proxy):
+            Text(String(format: L.t("menubar.attribution.both"), name, proxy))
+                .font(.caption2)
+                .foregroundStyle(.green)
+        case .direct:
+            Text(L.t("menubar.attribution.direct"))
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        case .unavailable:
+            Text(L.t("menubar.attribution.unavailable"))
+                .font(.caption2)
+                .foregroundStyle(.orange)
+        }
+
+        Divider()
+
         Button(L.t("menubar.openOverview")) {
+            MainScreenRequest.shared.screen = .overview
+            openWindow(id: "main")
+            NSApp.activate(ignoringOtherApps: true)
+        }
+
+        Button(L.t("menubar.openDomains")) {
+            MainScreenRequest.shared.screen = .domains
             openWindow(id: "main")
             NSApp.activate(ignoringOtherApps: true)
         }
