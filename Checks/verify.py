@@ -79,6 +79,15 @@ REQUIRED_SOURCES = {
     "history recorder (HistoryRecorder.swift)": APP / "Liuliangbu/Sources/Store/HistoryRecorder.swift",
     "history queries (HistoryQuery.swift)": APP / "Liuliangbu/Sources/Store/HistoryQuery.swift",
     "traffic monitor (TrafficMonitor.swift)": APP / "Liuliangbu/Sources/Store/TrafficMonitor.swift",
+    # ── Milestone 3: domain view and proxy attribution ──────────────────────
+    "per-domain counters (DomainTrafficReader.swift)": APP / "Liuliangbu/Sources/Store/DomainTrafficReader.swift",
+    "proxy attribution reader (ProxyAttributionReader.swift)": APP / "Liuliangbu/Sources/Store/ProxyAttributionReader.swift",
+    "domain sampler (DomainTrafficSampler.swift)": APP / "Liuliangbu/Sources/Store/DomainTrafficSampler.swift",
+    "proxy attribution sampler (ProxyAttributionSampler.swift)": APP / "Liuliangbu/Sources/Store/ProxyAttributionSampler.swift",
+    "domain history models (DomainHistoryModels.swift)": APP / "Liuliangbu/Sources/Store/DomainHistoryModels.swift",
+    "domain screen (DomainView.swift)": APP / "Liuliangbu/Sources/Views/DomainView.swift",
+    "window screens (MainContentView.swift)": APP / "Liuliangbu/Sources/Views/MainContentView.swift",
+    "screen request (MainScreenRequest.swift)": APP / "Liuliangbu/Sources/Views/MainScreenRequest.swift",
 }
 
 LOCALIZATION_FILES = {
