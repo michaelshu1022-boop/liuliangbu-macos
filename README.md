@@ -47,7 +47,18 @@ Milestone 2 增加了两部分能力：
 - 概览页可以按 **今日 / 本周 / 本月** 查看用量，并有一张简单的按小时分布柱状图。
 - 概览页的 **Top Apps** 现在来自这份按应用数据（所选周期内累计最多者排前），并保留周期合计。
 
-**仍在范围之外**（后续里程碑再做）：域名视图、代理/VPN 归因、流量上限与告警、断开/限速、导出、菜单栏模式切换、热力图、Wi‑Fi 过滤。
+**仍在范围之外**（后续里程碑再做）：流量上限与告警、断开/限速、导出、菜单栏模式切换、热力图、Wi‑Fi 过滤。
+
+### 里程碑 3：域名视图与代理归因
+
+主窗口顶部有「概览 / 域名」两个标签页，菜单栏下拉菜单里也有「打开域名视图…」入口。原有的按应用流量、今日/本周/本月历史、菜单栏整机 ↑↓ 实时速率都保持不变。
+
+- **域名视图**：按远端主机归集的流量。走的是本机真实采集路径——调用系统自带的 `/usr/bin/nettop`（`-m tcp,udp` 按连接取行，`-J bytes_in,bytes_out` 读字节计数），两次采样相隔 1 秒相减得到每秒速率，再用 `getnameinfo` 在本机反查名称（不会向域名服务器发查询），查不到就保留 IP 地址，绝不猜域名。若 `nettop` 不存在、被沙盒拒绝或返回空数据，界面明确显示「按域名流量不可用」，**不显示任何数字**。按小时汇总的域名历史存在本机 SwiftData 里。
+- **应用与网站对应**：**明确标注不可用**。可读到的计数器并不能说明哪个应用打开了哪条连接，所以界面如实说明无法给出对应关系，不做任何猜测。
+- **代理/VPN 归因**：基于本机真实可读的信号——`/sbin/route -n get default` 看默认路由是否走在 `utun`/`ppp`/`ipsec` 等隧道接口上，以及 `CFNetworkCopySystemProxySettings` 看系统是否配置了代理。界面会显示「流量正在经过隧道 / 已配置系统代理 / 同时经过 / 未检测到」，读不到信号时明确显示「VPN / 代理归因不可用」。按连接的逐字节归因需要网络扩展权限，本节点**不做**，也不声称做过；在每个小时的历史里记录当小时的归因状态。
+- **范围之外**：流量上限与告警、断开/限速/配额、导出、菜单栏模式切换，留到后续里程碑。
+
+**说明**：本机没有 Xcode 工具链，Swift 代码**未经过 Xcode 编译**，只通过了 `Checks/verify.py` 的离线静态检查。工程文件由外部工具从 `project.yml` 生成（macOS 14.0，Bundle ID `com.example.liuliangbu`）。
 
 > 说明：本仓库中的 Swift 代码**没有在这个环境里用 Xcode 编译过**（此处没有 Xcode 工具链）。`Checks/verify.py` 只做离线静态检查。
 
@@ -113,7 +124,18 @@ Milestone 2 新增了兩部分功能：
 - 概覽頁可以按 **今日 / 本週 / 本月** 查看用量，並有一張簡單的按小時分布長條圖。
 - 概覽頁的 **Top Apps** 現在來自這份依應用程式的資料（所選週期內累計最多者排前），並保留週期合計。
 
-**仍在範圍之外**（後續里程碑再做）：網域檢視、代理/VPN 歸因、流量上限與告警、斷開/限速、匯出、選單列模式切換、熱力圖、Wi‑Fi 過濾。
+**仍在範圍之外**（後續里程碑再做）：流量上限與告警、斷開/限速、匯出、選單列模式切換、熱力圖、Wi‑Fi 過濾。
+
+### 里程碑 3：網域檢視與代理歸因
+
+主視窗頂端有「概覽 / 網域」兩個分頁，選單列下拉選單裡也有「開啟網域檢視…」入口。原有的依應用程式流量、今日/本週/本月歷史、選單列整機 ↑↓ 即時速率都維持不變。
+
+- **網域檢視**：依遠端主機彙整的流量。走的是本機真實採集路徑——呼叫系統內建的 `/usr/bin/nettop`（`-m tcp,udp` 依連線取列，`-J bytes_in,bytes_out` 讀位元組計數），兩次取樣相隔 1 秒相減得到每秒速率，再用 `getnameinfo` 在本機反查名稱（不會向網域名稱伺服器發出查詢），查不到就保留 IP 位址，絕不猜測網域。若 `nettop` 不存在、被沙盒拒絕或回傳空資料，介面明確顯示「依網域的流量無法取得」，**不顯示任何數字**。依小時彙整的網域歷史存在本機 SwiftData 裡。
+- **應用程式與網站對應**：**明確標示無法取得**。可讀到的計數器並不能說明哪個應用程式開啟了哪條連線，所以介面如實說明無法給出對應關係，不做任何猜測。
+- **代理/VPN 歸因**：基於本機真實可讀的訊號——`/sbin/route -n get default` 看預設路由是否走在 `utun`/`ppp`/`ipsec` 等通道介面上，以及 `CFNetworkCopySystemProxySettings` 看系統是否設定了代理。介面會顯示「流量正在經過通道 / 已設定系統代理 / 同時經過 / 未偵測到」，讀不到訊號時明確顯示「VPN / 代理歸因無法取得」。依連線的逐位元組歸因需要網路擴充權限，本節點**不做**，也不聲稱做過；每個小時的歷史裡記錄當小時的歸因狀態。
+- **範圍之外**：流量上限與告警、斷開/限速/配額、匯出、選單列模式切換，留到後續里程碑。
+
+**說明**：本機沒有 Xcode 工具鏈，Swift 程式碼**未經過 Xcode 編譯**，只通過了 `Checks/verify.py` 的離線靜態檢查。專案檔由外部工具從 `project.yml` 產生（macOS 14.0，Bundle ID `com.example.liuliangbu`）。
 
 > 說明：本倉庫中的 Swift 程式碼**沒有在這個環境裡用 Xcode 編譯過**（此處沒有 Xcode 工具鏈）。`Checks/verify.py` 只做離線靜態檢查。
 
@@ -179,7 +201,18 @@ Milestone 2 adds two things:
 - The Overview screen can be viewed by **Today / This Week / This Month**, with a simple hourly bar chart.
 - **Top Apps** now comes from this per-app data (largest total in the chosen period first), and the period totals are still there.
 
-**Still out of scope** (later milestones): domain view, proxy/VPN attribution, quotas and alerts, disconnect/throttling, export, menu-bar mode switching, heatmap, Wi‑Fi filtering.
+**Still out of scope** (later milestones): quotas and alerts, disconnect/throttling, export, menu-bar mode switching, heatmap, Wi‑Fi filtering.
+
+### Milestone 3: domain view and proxy attribution
+
+The main window has two tabs at the top, Overview and Domains, and the menu bar menu has an "Open Domains…" entry. The per-app traffic, the today/week/month history and the whole-Mac ↑ ↓ live rate in the menu bar are unchanged.
+
+- **Domain view**: traffic grouped by remote host. It uses a real local collection path — the system's own `/usr/bin/nettop` (`-m tcp,udp` for per-connection rows, `-J bytes_in,bytes_out` for the byte counters), two samples one second apart subtracted to get bytes per second, then `getnameinfo` for a local name lookup (no query is sent to a name server). When no name can be resolved the address is kept — a domain is never guessed. If `nettop` is missing, denied by the sandbox or returns nothing, the screen says "Per-domain traffic is unavailable" and shows **no numbers at all**. Hourly domain history is kept in the app's own local SwiftData store.
+- **App ↔ website mapping**: **explicitly marked unavailable.** The readable counters do not say which app opened which connection, so the screen says so honestly and guesses nothing.
+- **Proxy / VPN attribution**: based on signals the Mac really does expose — `/sbin/route -n get default` to see whether the default route goes through a tunnel interface such as `utun`/`ppp`/`ipsec`, and `CFNetworkCopySystemProxySettings` to see whether a system proxy is configured. The screen shows "going through a tunnel / a system proxy is configured / both / none detected", and "VPN / proxy attribution is unavailable" when the signals cannot be read. Per-connection byte attribution would need a network extension entitlement, so this milestone does **not** do it and does not claim to; each hour of history records which state was in effect.
+- **Out of scope**: quotas and alerts, disconnect/throttling, export, menu-bar mode switching — left to later milestones.
+
+**Note**: this machine has no Xcode toolchain, so the Swift code has **not been compiled with Xcode** — only the offline static checks in `Checks/verify.py` were run. The project file is generated from `project.yml` by an external tool (macOS 14.0, bundle ID `com.example.liuliangbu`).
 
 > Note: the Swift in this repository has **not been compiled with Xcode in this environment** (there is no Xcode toolchain here). `Checks/verify.py` only runs offline static checks.
 
