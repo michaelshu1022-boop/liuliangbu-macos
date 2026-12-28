@@ -36,6 +36,8 @@ final class TrafficMonitor {
     func start() {
         appSampler.start()
         rateSampler.start()
+        domainSampler.start()
+        proxySampler.start()
     }
 
     /// Connects the local SwiftData store and begins recording history.
