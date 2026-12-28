@@ -26,6 +26,10 @@ final class HistoryRecorder {
     private var currentHourRow: HourlyUsage?
     /// Cached per-app rows for the current hour, keyed by app id.
     private var currentAppRows: [String: AppHourlyUsage] = [:]
+    /// Cached per-domain rows for the current hour, keyed by domain.
+    private var currentDomainRows: [String: DomainHourlyUsage] = [:]
+    /// Cached attribution rows for the current hour, keyed by "kind|detail".
+    private var currentAttributionRows: [String: AttributionHourlyUsage] = [:]
 
     init(context: ModelContext) {
         self.context = context
@@ -101,6 +105,8 @@ final class HistoryRecorder {
         currentHourStart = hour
         currentHourRow = existing
         currentAppRows = [:]
+        currentDomainRows = [:]
+        currentAttributionRows = [:]
         return existing
     }
 
