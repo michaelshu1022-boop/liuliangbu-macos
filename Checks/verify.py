@@ -124,6 +124,39 @@ REQUIRED_KEYS = [
     "history.hourly.axis",
     "history.hourly.empty",
     "history.hourly.accessibility",
+    # ── Milestone 3: domain view ────────────────────────────────────────────
+    "screen.overview",
+    "screen.domains",
+    "domain.title",
+    "domain.subtitle",
+    "domain.live.title",
+    "domain.live.starting",
+    "domain.live.empty",
+    "domain.live.unavailable",
+    "domain.live.unavailable.detail",
+    "domain.usage.title",
+    "domain.usage.empty",
+    # ── Milestone 3: app ↔ website mapping (explicitly unavailable) ─────────
+    "domain.appWebsite.title",
+    "domain.appWebsite.unavailable",
+    # ── Milestone 3: proxy / VPN attribution ────────────────────────────────
+    "domain.attribution.title",
+    "domain.attribution.tunnel",
+    "domain.attribution.tunnel.detail",
+    "domain.attribution.proxy",
+    "domain.attribution.proxy.detail",
+    "domain.attribution.both",
+    "domain.attribution.both.detail",
+    "domain.attribution.direct",
+    "domain.attribution.direct.detail",
+    "domain.attribution.unavailable",
+    "domain.attribution.unavailable.detail",
+    "menubar.openDomains",
+    "menubar.attribution.tunnel",
+    "menubar.attribution.proxy",
+    "menubar.attribution.both",
+    "menubar.attribution.direct",
+    "menubar.attribution.unavailable",
 ]
 
 
@@ -362,6 +395,97 @@ def main() -> int:
     reader_text = reader.read_text(encoding="utf-8") if reader.is_file() else ""
     check("Process()" in reader_text,
           "the system per-process tool is launched locally with Process()")
+
+    # ── 10 ── Milestone 3: domain view (real path, honest unavailable state)
+    print("\n[10] Domain view (real collection path, honest fallback)")
+    domain_reader_path = APP / "Liuliangbu/Sources/Store/DomainTrafficReader.swift"
+    domain_reader = domain_reader_path.read_text(encoding="utf-8") if domain_reader_path.is_file() else ""
+    check("/usr/bin/nettop" in domain_reader,
+          "domain counters come from the system nettop tool")
+    check("Process()" in domain_reader,
+          "the domain reader launches nettop locally with Process()")
+    check("-m" in domain_reader and "tcp,udp" in domain_reader,
+          "nettop is asked for per-connection rows (tcp,udp)")
+    check("DomainTrafficError" in domain_reader,
+          "domain reader reports typed failures instead of inventing numbers")
+    check("getnameinfo" in domain_reader,
+          "remote addresses are resolved with the local resolver (getnameinfo)")
+
+    domain_sampler_path = APP / "Liuliangbu/Sources/Store/DomainTrafficSampler.swift"
+    domain_sampler = domain_sampler_path.read_text(encoding="utf-8") if domain_sampler_path.is_file() else ""
+    check("case unavailable" in domain_sampler,
+          "domain sampler has an explicit unavailable state")
+    check("case measuring" in domain_sampler,
+          "domain sampler has a measuring state")
+    check("AppWebsiteMappingState" in domain_sampler,
+          "app-to-website mapping is modelled as a state, not asserted")
+
+    domain_view_path = APP / "Liuliangbu/Sources/Views/DomainView.swift"
+    domain_view = domain_view_path.read_text(encoding="utf-8") if domain_view_path.is_file() else ""
+    check("domain.live.unavailable" in domain_view,
+          "domain screen shows the unavailable message instead of numbers")
+    check("domain.appWebsite.unavailable" in domain_view,
+          "domain screen marks the app-to-website mapping unavailable")
+    check("monitor.domainSampler" in domain_view,
+          "domain screen reads the live domain sampler")
+    check("domainRollups" in domain_view,
+          "domain screen reads local domain history")
+
+    # ── 11 ── Milestone 3: proxy / VPN attribution
+    print("\n[11] Proxy / VPN attribution (real path, honest unavailable state)")
+    proxy_reader_path = APP / "Liuliangbu/Sources/Store/ProxyAttributionReader.swift"
+    proxy_reader = proxy_reader_path.read_text(encoding="utf-8") if proxy_reader_path.is_file() else ""
+    check("case unavailable" in proxy_reader,
+          "attribution has an explicit unavailable case")
+    check('"/sbin/route"' in proxy_reader,
+          "attribution reads the system default route with route(8)")
+    check("CFNetworkCopySystemProxySettings" in proxy_reader,
+          "attribution reads the system proxy settings locally")
+    check("utun" in proxy_reader,
+          "attribution recognises tunnel interfaces (utun, ppp, …)")
+    check("unavailable(reason:" in proxy_reader,
+          "attribution carries the reason it could not be read")
+
+    proxy_sampler_path = APP / "Liuliangbu/Sources/Store/ProxyAttributionSampler.swift"
+    proxy_sampler = proxy_sampler_path.read_text(encoding="utf-8") if proxy_sampler_path.is_file() else ""
+    check("ProxyAttributionReader.read()" in proxy_sampler,
+          "the proxy sampler calls the real attribution reader")
+    check("unavailable(reason:" in proxy_sampler,
+          "the proxy sampler starts in the unavailable state")
+
+    monitor_path = APP / "Liuliangbu/Sources/Store/TrafficMonitor.swift"
+    monitor_text = monitor_path.read_text(encoding="utf-8") if monitor_path.is_file() else ""
+    check("domainSampler" in monitor_text and "proxySampler" in monitor_text,
+          "the traffic monitor owns the domain and proxy samplers")
+    check("recordDomainSample" in monitor_text and "recordAttribution" in monitor_text,
+          "the monitor records domain and attribution history")
+    check("menuBarLabel" in (APP / "Liuliangbu/Sources/LiuliangbuApp.swift").read_text(encoding="utf-8"),
+          "the menu bar still shows the whole-Mac live rate")
+
+    # ── 12 ── Milestone 3: domain history & window wiring
+    print("\n[12] Domain history and window wiring")
+    check("DomainHourlyUsage" in (APP / "Liuliangbu/Sources/Store/DomainHistoryModels.swift").read_text(encoding="utf-8"),
+          "per-domain hourly history model exists")
+    check("AttributionHourlyUsage" in (APP / "Liuliangbu/Sources/Store/DomainHistoryModels.swift").read_text(encoding="utf-8"),
+          "hourly attribution model exists")
+    store_path = APP / "Liuliangbu/Sources/Store/LocalStore.swift"
+    store_text = store_path.read_text(encoding="utf-8") if store_path.is_file() else ""
+    check("DomainHourlyUsage.self" in store_text and "AttributionHourlyUsage.self" in store_text,
+          "the local store's schema includes the domain history models")
+    recorder_path = APP / "Liuliangbu/Sources/Store/HistoryRecorder.swift"
+    recorder_text = recorder_path.read_text(encoding="utf-8") if recorder_path.is_file() else ""
+    check("recordDomainSample" in recorder_text and "recordAttribution" in recorder_text,
+          "the history recorder writes domain and attribution rows")
+    main_view_path = APP / "Liuliangbu/Sources/Views/MainContentView.swift"
+    main_view = main_view_path.read_text(encoding="utf-8") if main_view_path.is_file() else ""
+    check("DomainView(monitor:" in main_view and "OverviewView(monitor:" in main_view,
+          "the main window shows both the Overview and the Domains screen")
+    app_text = (APP / "Liuliangbu/Sources/LiuliangbuApp.swift").read_text(encoding="utf-8")
+    check("MainContentView(monitor:" in app_text,
+          "the main window hosts the screen switcher")
+    menu_text = (APP / "Liuliangbu/Sources/MenuBar/MenuBarContentView.swift").read_text(encoding="utf-8")
+    check("menubar.openDomains" in menu_text,
+          "the menu bar menu has an entry that opens the domain view")
 
     # ── Result
     print("\n" + "=" * 58)
