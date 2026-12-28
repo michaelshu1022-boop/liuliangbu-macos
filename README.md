@@ -165,6 +165,24 @@ Pick the **Liuliangbu** scheme, press ⌘R, and the live speed appears in the me
 - macOS 14.0 (Sonoma) or later
 - Xcode 15 or later (Swift 5.9, `SWIFT_STRICT_CONCURRENCY: complete`)
 
+### Milestone 2: per-app traffic and local history
+Milestone 2 adds two things:
+
+**Per-app traffic**
+- The Overview screen lists this Mac's processes/apps with their live upload and download rates and their cumulative traffic for the current run.
+- The numbers come from `nettop`, the tool that ships with macOS: the app launches it locally, takes two samples one second apart and subtracts them to get bytes per second for each process. That is a **real collection path** — no account and no online service involved.
+- If `nettop` is missing, blocked by the sandbox or returns nothing, the screen says plainly that **per-app traffic is unavailable** and shows no numbers at all — invented values are never presented as real traffic.
+- The menu bar dropdown shows the busiest app right now, or the same honest unavailable state.
+
+**Local history**
+- Every one-second sample goes into the app's own SwiftData database (`HourlyUsage`: one row per hour for the whole Mac; `AppHourlyUsage`: one row per hour per app), so the database grows by the hour rather than by the second.
+- The Overview screen can be viewed by **Today / This Week / This Month**, with a simple hourly bar chart.
+- **Top Apps** now comes from this per-app data (largest total in the chosen period first), and the period totals are still there.
+
+**Still out of scope** (later milestones): domain view, proxy/VPN attribution, quotas and alerts, disconnect/throttling, export, menu-bar mode switching, heatmap, Wi‑Fi filtering.
+
+> Note: the Swift in this repository has **not been compiled with Xcode in this environment** (there is no Xcode toolchain here). `Checks/verify.py` only runs offline static checks.
+
 ### Privacy principles
 - **Analysed locally on your device only.** Everything runs on your Mac.
 - **No account.** No sign-in, no registration.
