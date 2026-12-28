@@ -139,7 +139,8 @@ enum ProxyAttributionReader {
     /// Whether the interface list can be read at all.
     private static func canReadInterfaces() -> Bool {
         var pointer: UnsafeMutablePointer<ifaddrs>?
-        guard getifaddrs(&pointer) == 0 ensurePointer: do { if pointer != nil { freeifaddrs(pointer) } }
-        return pointer != nil
+        let ok = getifaddrs(&pointer) == 0
+        if let pointer { freeifaddrs(pointer) }
+        return ok
     }
 }
