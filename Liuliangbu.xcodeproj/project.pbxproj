@@ -155,6 +155,16 @@
 			isa = PBXBuildFile;
 			fileRef = "22ECAE51D6DD9E02591C012C /* ProxyAttributionSampler.swift */";
 		};
+		A8E639BFF5C2B52E4F8D209A /* QuotaModels.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Liuliangbu/Sources/Store/QuotaModels.swift;
+			sourceTree = "<group>";
+		};
+		323AC5EADBD1170C8DB06482 /* QuotaModels.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = "A8E639BFF5C2B52E4F8D209A /* QuotaModels.swift */";
+		};
 		B28823244EEB1D2E2A46955C /* TrafficModels.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -266,6 +276,7 @@
 				"EF7E507804E0E1687E3FF79D /* ProcessTrafficReader.swift */",
 				"542B819AD9AD88A6037FF46C /* ProxyAttributionReader.swift */",
 				"22ECAE51D6DD9E02591C012C /* ProxyAttributionSampler.swift */",
+				"A8E639BFF5C2B52E4F8D209A /* QuotaModels.swift */",
 				"B28823244EEB1D2E2A46955C /* TrafficModels.swift */",
 				"88A36B5E70B5A44B200BB376 /* TrafficMonitor.swift */",
 			);
@@ -331,6 +342,7 @@
 				"EF7E507804E0E1687E3FF79D /* ProcessTrafficReader.swift */",
 				"542B819AD9AD88A6037FF46C /* ProxyAttributionReader.swift */",
 				"22ECAE51D6DD9E02591C012C /* ProxyAttributionSampler.swift */",
+				"A8E639BFF5C2B52E4F8D209A /* QuotaModels.swift */",
 				"B28823244EEB1D2E2A46955C /* TrafficModels.swift */",
 				"88A36B5E70B5A44B200BB376 /* TrafficMonitor.swift */",
 				"FB1B561A4076F41F87B31D65 /* Formatters.swift */",
@@ -447,6 +459,7 @@
 				"11EFCC6493E6CD0998BDF8A8 /* ProcessTrafficReader.swift in Sources */",
 				"E013FB29E96A8D03AA0D34CF /* ProxyAttributionReader.swift in Sources */",
 				"13C7B85C496400641D26D234 /* ProxyAttributionSampler.swift in Sources */",
+				"323AC5EADBD1170C8DB06482 /* QuotaModels.swift in Sources */",
 				"5E473DEA28F03C64A1E4E171 /* TrafficModels.swift in Sources */",
 				"33C2C031A5F5C81BEE4E7235 /* TrafficMonitor.swift in Sources */",
 				"F9260D8692407ACC82573350 /* Formatters.swift in Sources */",
