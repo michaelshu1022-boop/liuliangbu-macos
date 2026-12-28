@@ -45,3 +45,27 @@
 "language.zhHans" = "Simplified Chinese";
 "language.zhHant" = "Traditional Chinese";
 "language.en" = "English";
+
+/* Milestone 3 — domain view and proxy attribution. */
+"domain.title" = "Domains";
+"domain.subtitle" = "Traffic grouped by the remote host it was sent to";
+"domain.live.title" = "Live per-domain traffic";
+"domain.live.starting" = "Reading per-connection counters…";
+"domain.live.empty" = "No remote host is receiving data right now.";
+"domain.live.unavailable" = "Per-domain traffic is unavailable";
+"domain.live.unavailable.detail" = "The system per-connection network counters could not be read on this Mac. No numbers are shown rather than inventing them.";
+"domain.usage.title" = "Domain usage for the period";
+"domain.usage.empty" = "No domain history for this period yet.";
+"domain.attribution.title" = "VPN / proxy attribution";
+"domain.attribution.tunnel" = "Traffic is going through a tunnel";
+"domain.attribution.tunnel.detail" = "The default route currently uses the tunnel interface %@.";
+"domain.attribution.proxy" = "A system proxy is configured";
+"domain.attribution.proxy.detail" = "System proxy settings: %@.";
+"domain.attribution.both" = "Traffic is going through a tunnel and a proxy";
+"domain.attribution.both.detail" = "Tunnel interface %@, system proxy %@.";
+"domain.attribution.direct" = "No VPN or proxy detected";
+"domain.attribution.direct.detail" = "The default route does not use a tunnel interface and no system proxy is configured.";
+"domain.attribution.unavailable" = "VPN / proxy attribution is unavailable";
+"domain.attribution.unavailable.detail" = "The system routing and proxy settings could not be read on this Mac, so attribution is reported as unavailable rather than guessed.";
+"domain.appWebsite.title" = "App ↔ website mapping";
+"domain.appWebsite.unavailable" = "The per-connection counters do not say which app opened which connection, so an app ↔ website mapping is unavailable here. Nothing is guessed.";

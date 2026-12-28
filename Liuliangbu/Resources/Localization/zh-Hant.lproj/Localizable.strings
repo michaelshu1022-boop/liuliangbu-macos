@@ -45,3 +45,27 @@
 "language.zhHans" = "简体中文";
 "language.zhHant" = "繁體中文";
 "language.en" = "English";
+
+/* Milestone 3 — 網域檢視與代理歸因。 */
+"domain.title" = "網域";
+"domain.subtitle" = "依遠端主機彙整的流量";
+"domain.live.title" = "依網域的即時流量";
+"domain.live.starting" = "正在讀取依連線計數器…";
+"domain.live.empty" = "目前沒有遠端主機在接收資料。";
+"domain.live.unavailable" = "依網域的流量無法取得";
+"domain.live.unavailable.detail" = "在這台 Mac 上讀不到系統依連線的網路計數器。這裡不顯示任何數字，也不會用編造的數值代替。";
+"domain.usage.title" = "本週期的網域用量";
+"domain.usage.empty" = "本週期還沒有網域歷史。";
+"domain.attribution.title" = "VPN / 代理歸因";
+"domain.attribution.tunnel" = "流量正在經過通道";
+"domain.attribution.tunnel.detail" = "預設路由目前使用通道介面 %@。";
+"domain.attribution.proxy" = "已設定系統代理";
+"domain.attribution.proxy.detail" = "系統代理設定：%@。";
+"domain.attribution.both" = "流量同時經過通道與代理";
+"domain.attribution.both.detail" = "通道介面 %@，系統代理 %@。";
+"domain.attribution.direct" = "未偵測到 VPN 或代理";
+"domain.attribution.direct.detail" = "預設路由未使用通道介面，也未設定系統代理。";
+"domain.attribution.unavailable" = "VPN / 代理歸因無法取得";
+"domain.attribution.unavailable.detail" = "在這台 Mac 上讀不到系統路由與代理設定，因此歸因如實標示為無法取得，而不是猜測。";
+"domain.appWebsite.title" = "應用程式與網站對應";
+"domain.appWebsite.unavailable" = "依連線的計數器並不會說明哪個應用程式開啟了哪條連線，所以這裡無法給出應用程式與網站的對應關係。不會做任何猜測。";

@@ -45,3 +45,27 @@
 "language.zhHans" = "简体中文";
 "language.zhHant" = "繁體中文";
 "language.en" = "English";
+
+/* Milestone 3 — 域名视图与代理归因。 */
+"domain.title" = "域名";
+"domain.subtitle" = "按远端主机归集的流量";
+"domain.live.title" = "按域名实时流量";
+"domain.live.starting" = "正在读取按连接计数器…";
+"domain.live.empty" = "当前没有远端主机在接收数据。";
+"domain.live.unavailable" = "按域名流量不可用";
+"domain.live.unavailable.detail" = "在这台 Mac 上读不到系统按连接的网路计数器。这里不显示任何数字，也不会用编造的数值代替。";
+"domain.usage.title" = "本周期域名用量";
+"domain.usage.empty" = "本周期还没有域名历史。";
+"domain.attribution.title" = "VPN / 代理归因";
+"domain.attribution.tunnel" = "流量正在经过隧道";
+"domain.attribution.tunnel.detail" = "默认路由当前使用隧道接口 %@。";
+"domain.attribution.proxy" = "已配置系统代理";
+"domain.attribution.proxy.detail" = "系统代理设置：%@。";
+"domain.attribution.both" = "流量同时经过隧道和代理";
+"domain.attribution.both.detail" = "隧道接口 %@，系统代理 %@。";
+"domain.attribution.direct" = "未检测到 VPN 或代理";
+"domain.attribution.direct.detail" = "默认路由未使用隧道接口，也未配置系统代理。";
+"domain.attribution.unavailable" = "VPN / 代理归因不可用";
+"domain.attribution.unavailable.detail" = "在这台 Mac 上读不到系统路由与代理设置，因此归因如实标注为不可用，而不是猜测。";
+"domain.appWebsite.title" = "应用与网站对应";
+"domain.appWebsite.unavailable" = "按连接的计数器并不会说明哪个应用打开了哪条连接，所以这里无法给出应用与网站的对应关系。不会做任何猜测。";
