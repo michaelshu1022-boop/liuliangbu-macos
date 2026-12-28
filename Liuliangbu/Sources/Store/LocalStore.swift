@@ -27,7 +27,9 @@ final class LocalStore {
             TrafficSample.self,
             AppTrafficSummary.self,
             HourlyUsage.self,
-            AppHourlyUsage.self
+            AppHourlyUsage.self,
+            DomainHourlyUsage.self,
+            AttributionHourlyUsage.self
         ])
 
         do {

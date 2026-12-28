@@ -70,6 +70,10 @@ final class TrafficMonitor {
                 if self.appSampler.state.isMeasuring {
                     recorder.recordAppSample(self.appSampler.rows)
                 }
+                if self.domainSampler.state.isMeasuring {
+                    recorder.recordDomainSample(self.domainSampler.items)
+                }
+                recorder.recordAttribution(self.proxySampler.attribution)
             }
         }
     }
@@ -80,5 +84,7 @@ final class TrafficMonitor {
         historyTask = nil
         appSampler.stop()
         rateSampler.stop()
+        domainSampler.stop()
+        proxySampler.stop()
     }
 }
