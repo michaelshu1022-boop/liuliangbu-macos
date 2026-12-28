@@ -22,6 +22,10 @@ final class TrafficMonitor {
     let rateSampler = RateSampler()
     /// Per-application live rate and running totals.
     let appSampler = AppTrafficSampler()
+    /// Per-domain live rate (Milestone 3).
+    let domainSampler = DomainTrafficSampler()
+    /// VPN / proxy attribution (Milestone 3).
+    let proxySampler = ProxyAttributionSampler()
 
     /// Writes samples into local SwiftData history buckets, once attached.
     private(set) var recorder: HistoryRecorder?
